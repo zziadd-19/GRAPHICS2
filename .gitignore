@@ -1,0 +1,16 @@
+build/
+.vscode/
+.cache/
+.vs/
+CMakeFiles/
+CMakeCache.txt
+*.exe
+*.o
+
+# Lab materials: course property, kept out of the repo.
+# Each teammate keeps their own copy (see SETUP.md).
+reference/
+
+# NOTE: do NOT add a bare "*.obj" line here. Our 3D models are .obj files and
+# that pattern would silently drop every model from git.
+build/**/*.obj
