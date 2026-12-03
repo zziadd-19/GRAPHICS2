@@ -16,7 +16,8 @@ public:
     static void init();
     static void shutdown();
 
-    // Does nothing until Member 2 wires up a sound library. Safe to call now.
+    // Plays assets/audio/<name>.wav (or .mp3 / .flac). Silently does nothing if
+    // the file or the audio device is missing, so it is always safe to call.
     static void play(const std::string& name);
 };
 
