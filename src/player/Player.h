@@ -16,18 +16,25 @@ struct SceneBounds;
 // model (a person, for a haunted house), drawn only in third person so it does
 // not fill the screen in first person.
 //
-// Controls, from the brief: W/S forward and back, A/D left and right, arrow
-// keys turn the view. All movement multiplies by deltaTime, so speed is the
-// same at any frame rate.
+// Controls, from the brief: W/S forward and back, A/D left and right, Left and
+// Right arrows turn the view. (Up and Down arrows tilt it, but that is handled
+// by CameraRig, which owns the pitch.) All movement multiplies by deltaTime,
+// so speed is the same at any frame rate.
 class Player {
 public:
+    // Loads the model the first time only, so switching scenes does not reload it.
     void init(const glm::vec3& spawnPoint);
 
     // Reads Input directly. `frozen` is true while an interaction is playing,
     // so the player holds still while the camera flies to the object.
     void update(float deltaTime, const SceneBounds& bounds, bool frozen);
 
+    // Draws nothing while the camera is in first person (see setModelVisible).
     void render(Shader& shader);
+
+    // CameraRig calls this every frame: the model is hidden in first person and
+    // shown in third person and in the Top / Front / Side views.
+    static void setModelVisible(bool visible);
 
     glm::vec3 getPosition() const { return transform.position; }
     float     getYawDegrees() const { return yawDegrees; }
@@ -44,10 +51,11 @@ private:
     std::shared_ptr<Model> model;
 
     float yawDegrees   = -90.0f;   // same convention as the lab camera
-    float pitchDegrees = 0.0f;
     float moveSpeed    = 3.0f;     // units per second
     float turnSpeed    = 90.0f;    // degrees per second
     bool  hitBoundary  = false;
+    float footstepTimer = 0.0f;       // seconds until the next footstep sound
+    bool  touchingBoundary = false;   // so the boundary sound fires once per contact, not every frame
 };
 
 #endif

@@ -43,7 +43,7 @@ Movement is time-based, so speed is identical on a fast and a slow machine.
 The camera is attached to the player and has two perspective modes:
 
 - **First person** — the camera is the player's eyes.
-- **Third person** — the camera floats behind and over the shoulder, with the upper body visible.
+- **Third person** — an over-the-shoulder camera behind and above the player, aimed at a point ahead of them so the character and what is in front of them are both visible. The Up and Down arrows orbit it around the player's head.
 
 Four on-screen buttons, each also bound to a key, switch to fixed views: **Top** (straight down), **Front**, **Side**, and **Perspective** (toggles between first and third person). Each fixed view is framed to fit the whole room, and you can still move around normally while one is active. Returning to normal navigation is always one keypress away.
 
@@ -85,20 +85,20 @@ Tracking against the project brief.
 | Texture on every model | To do |
 | Own model matrix per object | Done (`core/Transform`) |
 | Ground surface | Stub in place |
-| Scene boundaries | Stub in place (`SceneBounds`) |
-| Keyboard navigation, time-based | Stub in place (`core/Time`, `player/`) |
+| Scene boundaries | Player clamp done (`player/`); each scene still has to set its own `SceneBounds` |
+| Keyboard navigation, time-based | Done (`player/`, `core/Time`); to test in a full scene |
 | 4 interactive objects per scene | Framework stubbed, content to do |
 | Range + viewing-angle trigger | Stub in place |
 | Camera fly-to and return, object reset | Stub in place |
 | Multiple animation types | `AnimationType` defined, to do |
-| Player model | To do |
+| Player model | Done (CC0 Monk by Quaternius in `assets/player/`) |
 | Scene switching by keypress, any order | Done |
-| First and third person | Stub in place |
-| Top / Front / Side / Perspective buttons | Stub in place |
+| First and third person | Done (`camera/`); to test in a full scene |
+| Top / Front / Side / Perspective buttons | Done (`ui/`, `camera/`); fixed-view framing to check in a full scene |
 | 3 light types in shaders | Shader done, placement to do |
 | Light colour/intensity animation | To do |
 | Horror effect: shake + lights + objects | Stub in place |
-| Sound effects (bonus) | `AudioManager` stub, to do |
+| Sound effects (bonus) | Done (`audio/`, miniaudio); the files in `assets/audio/` are placeholders to replace |
 | Video with voiceover | To do |
 | OpenGL 3.3+ core, own shaders | Done (4.3 core, `#version 330 core`) |
 

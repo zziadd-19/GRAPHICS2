@@ -43,10 +43,38 @@ void UI::render(CameraRig& camera, const char* sceneName, bool horrorOn)
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    (void)camera; (void)sceneName; (void)horrorOn;
-    // TODO Member 2: the four view buttons (Top, Front, Side, Perspective),
-    // each calling camera.setMode(...) / camera.togglePerspective(), plus a HUD
-    // line showing the scene name and whether the horror effect is on.
+    // Not from the labs: ImGui widgets (see UI.h). The keys T/F/G/V are handled
+    // in CameraRig::update, so a button and its key do the same thing.
+    ImGui::SetNextWindowPos(ImVec2(10.0f, 10.0f), ImGuiCond_Always);
+    ImGui::SetNextWindowBgAlpha(0.6f);
+    ImGui::Begin("View", nullptr,
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
+                 ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
+
+    // The button for the view that is active right now is drawn highlighted.
+    auto viewButton = [&](const char* label, bool active) {
+        if (active)
+            ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.55f, 0.15f, 0.15f, 1.0f));
+        bool clicked = ImGui::Button(label, ImVec2(130.0f, 0.0f));
+        if (active)
+            ImGui::PopStyleColor();
+        return clicked;
+    };
+
+    ViewMode mode = camera.getMode();
+    if (viewButton("Top (T)",         mode == ViewMode::Top))   camera.setMode(ViewMode::Top);
+    if (viewButton("Front (F)",       mode == ViewMode::Front)) camera.setMode(ViewMode::Front);
+    if (viewButton("Side (G)",        mode == ViewMode::Side))  camera.setMode(ViewMode::Side);
+    if (viewButton("Perspective (V)", camera.isPerspectiveMode())) camera.togglePerspective();
+
+    ImGui::Separator();
+    ImGui::Text("Scene: %s", sceneName);
+    ImGui::Text("Horror: %s (H)", horrorOn ? "ON" : "off");
+    ImGui::Text("View: %s", mode == ViewMode::FirstPerson ? "First person" :
+                            mode == ViewMode::ThirdPerson ? "Third person" :
+                            mode == ViewMode::Top         ? "Top" :
+                            mode == ViewMode::Front       ? "Front" : "Side");
+    ImGui::End();
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
