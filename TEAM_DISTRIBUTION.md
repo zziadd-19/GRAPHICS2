@@ -58,6 +58,9 @@ model / view / projection
 | T / F / G | Top / Front / Side view | Member 2 |
 | V | Toggle first/third person | Member 2 |
 | H | Toggle the horror effect | Member 3 |
+| L | Flashlight on / off | Member 3 |
+| C | Next lamp colour (natural, cold blue, sickly green, blood red) | Member 3 |
+| - / = | Dim / brighten every light (hold; keypad - / + work too) | Member 3 |
 | Esc | Quit | frozen (`Application`) |
 
 **Audio names** already called from other members' code: `footstep`, `interact`, `boundary`, `view`, `scene_switch`, `horror`, `music`. `AudioManager::play()` is a safe no-op until Member 2 implements it.

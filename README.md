@@ -34,6 +34,9 @@ Each room holds at least 8 imported, textured 3D models, no model repeated betwe
 | `F` | Front view |
 | `G` | Side view |
 | `H` | Toggle the horror effect |
+| `L` | Flashlight on / off |
+| `C` | Change the lamp colour (natural, cold blue, sickly green, blood red) |
+| `-` / `=` | Hold to dim / brighten every light |
 | `Esc` | Quit |
 
 Movement is time-based, so speed is identical on a fast and a slow machine.
@@ -95,9 +98,9 @@ Tracking against the project brief.
 | Scene switching by keypress, any order | Done |
 | First and third person | Done (`camera/`); to test in a full scene |
 | Top / Front / Side / Perspective buttons | Done (`ui/`, `camera/`); fixed-view framing to check in a full scene |
-| 3 light types in shaders | Shader done, placement to do |
-| Light colour/intensity animation | To do |
-| Horror effect: shake + lights + objects | Stub in place |
+| 3 light types in shaders | Done (`shaders/`, `lighting/`); per-room placement in `lighting/SceneLights.cpp`, to match to the final furniture |
+| Light colour/intensity animation | Done: automatic (flicker, pulse, swinging bulb, colour drift) and by key (`L`, `C`, `-` / `=`) |
+| Horror effect: shake + lights + objects | Done (`horror/`): camera shake, dim red flicker with blackouts, objects drift and reset |
 | Sound effects (bonus) | Done (`audio/`, miniaudio); the files in `assets/audio/` are placeholders to replace |
 | Video with voiceover | To do |
 | OpenGL 3.3+ core, own shaders | Done (4.3 core, `#version 330 core`) |
