@@ -34,8 +34,19 @@ public:
     bool isInteracting() const { return activeIndex >= 0; }
 
 private:
-    int   activeIndex = -1;
+    enum class Phase { Idle, CameraIn, Animate, CameraOut };
+
+    void finish(Scene* scene, CameraRig& camera);
+
+    Phase phase = Phase::Idle;
+    int activeIndex = -1;
     float elapsed = 0.0f;
+    Scene* activeScene = nullptr;
+
+    glm::vec3 cameraStartPosition{ 0.0f };
+    glm::vec3 cameraStartLookAt{ 0.0f };
+    glm::vec3 cameraEndPosition{ 0.0f };
+    glm::vec3 cameraEndLookAt{ 0.0f };
 };
 
 #endif
