@@ -68,11 +68,11 @@ void Scene2::load()
                       {-4.2f, 0.0f, 0.2f}, {0.0f, 16.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
     addBasementObject(*this, "barrel", "barrel.obj",
                       {2.3f, 0.0f, -7.0f}, {0.0f, -12.0f, 0.0f}, {1.2f, 1.2f, 1.2f});
-    const int cabinetIndex = addBasementObject(*this, "tool cabinet", "tool_cabinet.obj",
+    const int lockerIndex = addBasementObject(*this, "tool locker", "tool_locker.obj",
                       {6.7f, 0.0f, -5.4f}, {0.0f, -90.0f, 0.0f}, {1.3f, 1.3f, 1.3f});
     const int pipeIndex = addBasementObject(*this, "pipe assembly", "pipe_assembly.obj",
                       {7.8f, 0.0f, 1.0f}, {0.0f, 180.0f, 0.0f}, {1.2f, 1.2f, 1.2f});
-    addBasementObject(*this, "chair", "chair.obj",
+    addBasementObject(*this, "workshop stool", "workshop_stool.obj",
                       {0.0f, 0.0f, -3.6f}, {0.0f, 25.0f, 0.0f}, {1.2f, 1.2f, 1.2f});
     const int heaterIndex = addBasementObject(*this, "water heater", "water_heater.obj",
                       {5.6f, 0.0f, 5.4f}, {0.0f, 180.0f, 0.0f}, {1.3f, 1.3f, 1.3f});
@@ -81,7 +81,7 @@ void Scene2::load()
         "crate", crateIndex, {-2.0f, 1.4f, 2.4f}, {-4.2f, 0.8f, 0.2f},
         AnimationType::Scale, 1.18f, 1.6f));
     interactables.push_back(makeBasementInteraction(
-        "tool cabinet", cabinetIndex, {3.7f, 1.5f, -3.6f}, {6.7f, 1.0f, -5.4f},
+        "tool locker", lockerIndex, {3.7f, 1.5f, -3.6f}, {6.7f, 1.0f, -5.4f},
         AnimationType::Translate, 0.65f, 1.8f));
     interactables.push_back(makeBasementInteraction(
         "pipe valve", pipeIndex, {5.4f, 1.5f, 2.0f}, {7.8f, 1.2f, 1.0f},
