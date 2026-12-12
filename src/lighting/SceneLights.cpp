@@ -67,27 +67,29 @@ namespace {
         lights.dirLight.specular  = glm::vec3(0.30f, 0.32f, 0.40f);
 
         // 0: the fireplace, against the back wall, low and orange.
-        lights.pointLights[0] = makePointLight({ 0.0f, 0.8f, -8.5f },
+        lights.pointLights[0] = makePointLight({ 0.3f, 0.7f, -6.1f },
                                                { 1.0f, 0.5f, 0.15f },
                                                LightAnimation::Flicker, 1.0f);
         setAttenuation(lights.pointLights[0], 0.22f, 0.20f);   // range 20
 
-        // 1: a table lamp by the armchair, warm yellow, breathing slowly.
-        lights.pointLights[1] = makePointLight({ -7.0f, 1.4f, 4.0f },
+        // 1: the floor lamp beside the sofa, warm yellow, breathing slowly.
+        lights.pointLights[1] = makePointLight({ -3.0f, 2.2f, -3.0f },
                                                { 0.9f, 0.75f, 0.45f },
                                                LightAnimation::Pulse, 0.6f);
         setAttenuation(lights.pointLights[1], 0.35f, 0.44f);   // range 13
 
-        // 2: the chandelier in the middle of the ceiling, dim and failing.
-        lights.pointLights[2] = makePointLight({ 0.0f, 4.3f, 0.0f },
-                                               { 0.55f, 0.50f, 0.40f },
-                                               LightAnimation::Flicker, 0.35f);
+        // 2: the lamp on the ceiling fan, the room's main light. It sits just
+        // under the bulb that scenes/scene1/Room.cpp draws.
+        lights.pointLights[2] = makePointLight({ 0.0f, 3.35f, 0.0f },
+                                               { 1.5f, 1.3f, 0.95f },
+                                               LightAnimation::None, 1.0f);
         setAttenuation(lights.pointLights[2], 0.14f, 0.07f);   // range 32
 
-        // 3: a ghost light in the far corner whose colour keeps drifting.
-        lights.pointLights[3] = makePointLight({ 7.5f, 2.0f, -7.0f },
-                                               { 0.6f, 0.8f, 0.7f },
-                                               LightAnimation::ColorCycle, 0.5f);
+        // 3: the crooked lamp in the back-left corner. Scene1 flickers it while
+        // it is being interacted with.
+        lights.pointLights[3] = makePointLight({ -5.7f, 1.95f, -5.7f },
+                                               { 0.30f, 0.60f, 0.18f },
+                                               LightAnimation::None, 1.0f);
         setAttenuation(lights.pointLights[3], 0.35f, 0.44f);   // range 13
 
         setupFlashlight(lights.spotLight, { 0.9f, 0.85f, 0.7f }, 12.5f, 17.5f);

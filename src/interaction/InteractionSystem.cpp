@@ -29,6 +29,9 @@ namespace {
         object.colorTint = object.initialColorTint;
 
         switch (item.animation) {
+        case AnimationType::Flicker:
+        case AnimationType::Screen:
+            break;   // nothing moves: the scene renders these
         case AnimationType::Translate:
             // Lab 5 builds a model transform by applying a translation to its matrix.
             // This interaction translates along the object's local X axis.
@@ -79,7 +82,7 @@ void InteractionSystem::update(float deltaTime, Scene* scene, CameraRig& camera,
         const float forwardLength2 = glm::dot(playerForward, playerForward);
         if (forwardLength2 > 0.000001f) {
             const glm::vec3 forward = glm::normalize(playerForward);
-            float closestDistance = 0.0f;
+            float bestAlignment = -2.0f;
             int closestIndex = -1;
 
             for (size_t i = 0; i < scene->interactables.size(); ++i) {
@@ -99,8 +102,12 @@ void InteractionSystem::update(float deltaTime, Scene* scene, CameraRig& camera,
                 if (facing < minDot)
                     continue;
 
-                if (closestIndex < 0 || distance < closestDistance) {
-                    closestDistance = distance;
+                // Of everything in reach, take what the camera points at most, so
+                // looking up or down separates the mirror from the drawer under it.
+                const float alignment = glm::dot(camera.getForward(), glm::normalize(
+                    scene->objects[item.objectIndex].transform.position - camera.getPosition()));
+                if (alignment > bestAlignment) {
+                    bestAlignment = alignment;
                     closestIndex = static_cast<int>(i);
                 }
             }
