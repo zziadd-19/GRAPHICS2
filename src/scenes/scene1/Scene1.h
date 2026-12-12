@@ -3,6 +3,7 @@
 
 #include "scenes/Scene.h"
 #include "core/Ground.h"
+#include "scenes/scene1/Room.h"
 
 // Owner: Member 1
 //
@@ -26,6 +27,11 @@ public:
 
 private:
     Ground ground;
+    Room   room;
+
+    // The top drawer, cut out of the cabinet model so it can slide on its own.
+    std::shared_ptr<Model> drawer;
+    float                  time = 0.0f;
 };
 
 #endif

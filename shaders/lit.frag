@@ -55,10 +55,12 @@ uniform Material   material;
 uniform DirLight   dirLight;
 uniform PointLight pointLights[NR_POINT_LIGHTS];
 uniform SpotLight  spotLight;
+uniform SpotLight  ceilingSpot;   // a fixed spot light (black where a room has none)
 
 // Member 4's colour-change animation and the damage-free tinting of objects
 // go through this. 1,1,1 leaves the texture untouched.
 uniform vec3 objectTint;   // set every draw by Application; 1,1,1 = texture unchanged
+uniform vec3 emissive;     // above 0 = self-lit (bulb, flames, TV screen), 0 = lit normally
 
 vec3 CalcDirLight(DirLight light, vec3 normal, vec3 viewDir, vec3 tex, vec3 spec)
 {
@@ -119,6 +121,14 @@ void main()
     for (int i = 0; i < NR_POINT_LIGHTS; i++)
         result += CalcPointLight(pointLights[i], norm, FragPos, viewDir, tex, spec);
     result += CalcSpotLight(spotLight, norm, FragPos, viewDir, tex, spec);
+    result += CalcSpotLight(ceilingSpot, norm, FragPos, viewDir, tex, spec);
 
+    if (emissive.r > 0.0) {
+        // Self-lit surfaces show their own colour, like the lab 5 light cube.
+        // Not from the labs: discard cuts the flame shapes out of their quads.
+        if (texture(material.diffuse, TexCoords).a < 0.5)
+            discard;
+        result = tex * emissive;
+    }
     FragColor = vec4(result, 1.0);
 }
