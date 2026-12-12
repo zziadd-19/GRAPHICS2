@@ -5,6 +5,7 @@
 
 #include "scenes/scene1/Room.h"
 #include "core/Shader.h"
+#include "core/Shapes.h"
 
 #include <glad/glad.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -14,26 +15,11 @@
 #include <cstdlib>
 #include <vector>
 
+using Shapes::makeTexture;
+using Shapes::solidTexture;
+using Shapes::flameTexture;
+
 namespace {
-    unsigned int makeTexture(int w, int h, const std::vector<unsigned char>& rgba)
-    {
-        unsigned int id;
-        glGenTextures(1, &id);
-        glBindTexture(GL_TEXTURE_2D, id);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
-        glGenerateMipmap(GL_TEXTURE_2D);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        return id;
-    }
-
-    unsigned int solidTexture(unsigned char r, unsigned char g, unsigned char b)
-    {
-        return makeTexture(1, 1, { r, g, b, 255 });
-    }
-
     unsigned int brickTexture()
     {
         const int S = 128;
@@ -48,33 +34,6 @@ namespace {
                 p.push_back(mortar ? 100 + n :  38 + n);
                 p.push_back(255);
             }
-        return makeTexture(S, S, p);
-    }
-
-    // One frame of fire: tongues whose height changes with the frame, white-yellow
-    // at the root through orange to red at the tips. Alpha 0 around them.
-    unsigned int flameTexture(int frame)
-    {
-        const int S = 128;
-        const float step = 6.2832f * frame / 8.0f;
-        std::vector<unsigned char> p(S * S * 4, 0);
-        for (int x = 0; x < S; ++x) {
-            float u = (x + 0.5f) / S;
-            float envelope = std::sin(3.1416f * u);
-            float top = envelope * (0.55f + 0.25f * std::sin(u * 19.0f + step)
-                                          + 0.20f * std::sin(u * 37.0f - 2.0f * step));
-            for (int y = 0; y < S; ++y) {
-                float v = (y + 0.5f) / S;
-                if (v >= top)
-                    continue;
-                float t = v / top;   // 0 at the root, 1 at the tip
-                unsigned char* c = &p[(y * S + x) * 4];
-                c[0] = 255;
-                c[1] = (unsigned char)(std::max(0.0f, 235.0f - 220.0f * t));
-                c[2] = (unsigned char)(std::max(0.0f, 140.0f - 400.0f * t));
-                c[3] = 255;
-            }
-        }
         return makeTexture(S, S, p);
     }
 

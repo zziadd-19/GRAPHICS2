@@ -29,6 +29,11 @@ namespace {
         object.colorTint = object.initialColorTint;
 
         switch (item.animation) {
+        case AnimationType::Rock:
+            // Five swings that fade out; amount is the largest tilt in degrees.
+            object.transform.rotationDegrees.x += item.animationAmount *
+                std::sin(progress * 31.4159f) * (1.0f - 0.6f * progress);
+            break;
         case AnimationType::Flicker:
         case AnimationType::Screen:
             break;   // nothing moves: the scene renders these

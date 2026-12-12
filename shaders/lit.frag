@@ -55,6 +55,7 @@ uniform Material   material;
 uniform DirLight   dirLight;
 uniform PointLight pointLights[NR_POINT_LIGHTS];
 uniform SpotLight  spotLight;
+uniform SpotLight  ceilingSpot;   // a fixed spot light (black where a room has none)
 
 // Member 4's colour-change animation and the damage-free tinting of objects
 // go through this. 1,1,1 leaves the texture untouched.
@@ -120,6 +121,7 @@ void main()
     for (int i = 0; i < NR_POINT_LIGHTS; i++)
         result += CalcPointLight(pointLights[i], norm, FragPos, viewDir, tex, spec);
     result += CalcSpotLight(spotLight, norm, FragPos, viewDir, tex, spec);
+    result += CalcSpotLight(ceilingSpot, norm, FragPos, viewDir, tex, spec);
 
     if (emissive.r > 0.0) {
         // Self-lit surfaces show their own colour, like the lab 5 light cube.

@@ -67,6 +67,8 @@ void LightManager::init()
 {
     dirLight  = DirLight();
     spotLight = SpotLight();
+    ceilingSpot = SpotLight();
+    ceilingSpot.diffuse = ceilingSpot.specular = glm::vec3(0.0f);
 
     // Every slot starts black, so a room that uses fewer than MAX_POINT_LIGHTS
     // lights does not get stray white ones from the defaults.
@@ -230,4 +232,17 @@ void LightManager::apply(Shader& shader, const glm::vec3& viewPos) const
     shader.setFloat("spotLight.quadratic", spotLight.quadratic);
     shader.setFloat("spotLight.cutOff",      glm::cos(glm::radians(spotLight.cutOffDegrees)));
     shader.setFloat("spotLight.outerCutOff", glm::cos(glm::radians(spotLight.outerCutOffDegrees)));
+
+    // The room's fixed spot light (lab 5 5_3, with a set position and direction).
+    glm::vec3 fixedColor = globalTint * brightness;
+    shader.setVec3("ceilingSpot.position",   ceilingSpot.position);
+    shader.setVec3("ceilingSpot.direction",  ceilingSpot.direction);
+    shader.setVec3("ceilingSpot.ambient",    ceilingSpot.ambient  * fixedColor);
+    shader.setVec3("ceilingSpot.diffuse",    ceilingSpot.diffuse  * fixedColor);
+    shader.setVec3("ceilingSpot.specular",   ceilingSpot.specular * fixedColor);
+    shader.setFloat("ceilingSpot.constant",  ceilingSpot.constant);
+    shader.setFloat("ceilingSpot.linear",    ceilingSpot.linear);
+    shader.setFloat("ceilingSpot.quadratic", ceilingSpot.quadratic);
+    shader.setFloat("ceilingSpot.cutOff",      glm::cos(glm::radians(ceilingSpot.cutOffDegrees)));
+    shader.setFloat("ceilingSpot.outerCutOff", glm::cos(glm::radians(ceilingSpot.outerCutOffDegrees)));
 }

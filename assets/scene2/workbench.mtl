@@ -1,6 +1,0 @@
-newmtl surface
-Ka 1 1 1
-Kd 1 1 1
-Ks .08 .08 .08
-Ns 24
-map_Kd workbench.ppm

@@ -9,7 +9,11 @@
 #include "scenes/scene1/Room.h"
 #include "core/Model.h"
 
+#include "core/Shapes.h"
 #include <glm/gtc/matrix_transform.hpp>
+
+using Shapes::addQuad;
+using Shapes::makeVao;
 
 #include <string>
 #include <vector>
@@ -17,37 +21,6 @@
 namespace {
     const float FAN_SPEED = 90.0f;   // degrees per second
 
-    // Two triangles, counter-clockwise when seen from the side `normal` points to.
-    void addQuad(std::vector<float>& v, glm::vec3 bottomLeft, glm::vec3 right,
-                 glm::vec3 up, float uRepeat, float vRepeat)
-    {
-        glm::vec3 n = glm::normalize(glm::cross(right, up));
-        const float corners[6][2] = { {0,0}, {1,0}, {1,1}, {0,0}, {1,1}, {0,1} };
-        for (const auto& c : corners) {
-            glm::vec3 p = bottomLeft + right * c[0] + up * c[1];
-            v.insert(v.end(), { p.x, p.y, p.z, n.x, n.y, n.z, c[0] * uRepeat, c[1] * vRepeat });
-        }
-    }
-
-    unsigned int makeVao(const std::vector<float>& v)
-    {
-        unsigned int vao, vbo;
-        glGenVertexArrays(1, &vao);
-        glGenBuffers(1, &vbo);
-        glBindVertexArray(vao);
-        glBindBuffer(GL_ARRAY_BUFFER, vbo);
-        glBufferData(GL_ARRAY_BUFFER, v.size() * sizeof(float), v.data(), GL_STATIC_DRAW);
-
-        int stride = 8 * sizeof(float);
-        glEnableVertexAttribArray(0);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (void*)0);
-        glEnableVertexAttribArray(1);
-        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (void*)(3 * sizeof(float)));
-        glEnableVertexAttribArray(2);
-        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, (void*)(6 * sizeof(float)));
-        glBindVertexArray(0);
-        return vao;
-    }
 }
 
 void Room::init(float h, float roomHeight)
@@ -68,16 +41,7 @@ void Room::init(float h, float roomHeight)
     addQuad(ceiling, { -h, height, -h }, { w, 0, 0 }, { 0, 0, w }, 3.0f, 3.0f);
     ceilingVao = makeVao(ceiling);
 
-    // Unit cube centred on the origin, used for every part of the fan.
-    const float s = 0.5f;
-    std::vector<float> cube;
-    addQuad(cube, { -s, -s,  s }, {  1, 0,  0 }, { 0, 1,  0 }, 1, 1);
-    addQuad(cube, {  s, -s, -s }, { -1, 0,  0 }, { 0, 1,  0 }, 1, 1);
-    addQuad(cube, { -s, -s, -s }, {  0, 0,  1 }, { 0, 1,  0 }, 1, 1);
-    addQuad(cube, {  s, -s,  s }, {  0, 0, -1 }, { 0, 1,  0 }, 1, 1);
-    addQuad(cube, { -s,  s,  s }, {  1, 0,  0 }, { 0, 0, -1 }, 1, 1);
-    addQuad(cube, { -s, -s, -s }, {  1, 0,  0 }, { 0, 0,  1 }, 1, 1);
-    cubeVao = makeVao(cube);
+    cubeVao = Shapes::makeCube();
 
     const std::string dir = ASSET_DIR "scene1";
     wallTexture    = TextureFromFile("wall.png", dir);

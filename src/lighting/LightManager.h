@@ -52,7 +52,8 @@ public:
 
     DirLight                dirLight;
     std::vector<PointLight> pointLights;
-    SpotLight               spotLight;
+    SpotLight               spotLight;     // the flashlight
+    SpotLight               ceilingSpot;   // fixed in the room, off unless set up
 
     // The horror effect dims and flickers everything through this multiplier
     // instead of editing each light, so the two systems stay independent.

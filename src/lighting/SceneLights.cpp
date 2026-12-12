@@ -95,39 +95,50 @@ namespace {
         setupFlashlight(lights.spotLight, { 0.9f, 0.85f, 0.7f }, 12.5f, 17.5f);
     }
 
-    // Basement: hardly any outside light, one bulb swinging on its cord, a
-    // failing light by the stairs, a strange glow by the workbench, and the
-    // player's flashlight doing most of the work.
+    // Basement: a swinging bulb, a cold spot light over the rocking chair, the
+    // furnace embers, a sickly corner and a failing lamp by the door.
     void setupBasement(LightManager& lights)
     {
-        // A thin trace of moonlight through a small high window.
-        lights.dirLight.direction = glm::vec3(0.3f, -1.0f, 0.2f);
-        lights.dirLight.ambient   = glm::vec3(0.015f, 0.015f, 0.02f);
-        lights.dirLight.diffuse   = glm::vec3(0.05f, 0.05f, 0.07f);
+        // A faint fill so the corners stay readable.
+        lights.dirLight.direction = glm::vec3(0.3f, -1.0f, -0.4f);
+        lights.dirLight.ambient   = glm::vec3(0.17f, 0.16f, 0.17f);
+        lights.dirLight.diffuse   = glm::vec3(0.10f, 0.10f, 0.13f);
         lights.dirLight.specular  = glm::vec3(0.05f, 0.05f, 0.07f);
 
-        // 0: the single bare bulb overhead, swinging.
-        lights.pointLights[0] = makePointLight({ 0.0f, 3.3f, 0.0f },
-                                               { 1.0f, 0.85f, 0.55f },
+        // 0: the bare bulb, swinging.
+        lights.pointLights[0] = makePointLight({ 0.0f, 2.45f, 1.2f },
+                                               { 1.7f, 1.4f, 0.9f },
                                                LightAnimation::Swing, 1.0f);
-        setAttenuation(lights.pointLights[0], 0.22f, 0.20f);   // range 20
+        setAttenuation(lights.pointLights[0], 0.14f, 0.07f);   // range 32
 
-        // 1: a failing light by the stairs.
-        lights.pointLights[1] = makePointLight({ 8.0f, 2.8f, 8.0f },
-                                               { 0.5f, 0.55f, 0.6f },
-                                               LightAnimation::Flicker, 1.6f);
+        // 1: embers in the furnace; Scene2 boosts it while it burns.
+        lights.pointLights[1] = makePointLight({ 0.8f, 0.7f, -4.5f },
+                                               { 0.55f, 0.20f, 0.05f },
+                                               LightAnimation::Flicker, 1.0f);
         setAttenuation(lights.pointLights[1], 0.35f, 0.44f);   // range 13
 
-        // 2: something glowing near the workbench, colour drifting.
-        lights.pointLights[2] = makePointLight({ -7.0f, 0.8f, -7.0f },
-                                               { 0.5f, 0.9f, 0.4f },
-                                               LightAnimation::ColorCycle, 1.0f);
-        setAttenuation(lights.pointLights[2], 0.7f, 1.8f);     // range 7
+        // 2: a green glow low in the front-left corner.
+        lights.pointLights[2] = makePointLight({ -5.2f, 0.5f, 4.8f },
+                                               { 0.20f, 0.60f, 0.18f },
+                                               LightAnimation::Pulse, 0.7f);
+        setAttenuation(lights.pointLights[2], 0.35f, 0.44f);   // range 13
 
-        // 3: unused, left black by LightManager::init.
+        // 3: a failing lamp above the door.
+        lights.pointLights[3] = makePointLight({ 5.3f, 3.0f, 2.5f },
+                                               { 0.40f, 0.48f, 0.70f },
+                                               LightAnimation::Flicker, 1.6f);
+        setAttenuation(lights.pointLights[3], 0.35f, 0.44f);   // range 13
 
-        // A brighter, slightly wider beam: it is the main light down here.
-        setupFlashlight(lights.spotLight, { 1.0f, 0.95f, 0.8f }, 15.0f, 21.0f);
+        // Spot light straight down on the chair.
+        lights.ceilingSpot.position           = glm::vec3(0.0f, 3.2f, -1.0f);
+        lights.ceilingSpot.direction          = glm::vec3(0.0f, -1.0f, 0.0f);
+        lights.ceilingSpot.ambient            = glm::vec3(0.0f);
+        lights.ceilingSpot.diffuse            = glm::vec3(1.3f, 1.4f, 1.6f);
+        lights.ceilingSpot.specular           = glm::vec3(0.8f);
+        lights.ceilingSpot.cutOffDegrees      = 20.0f;
+        lights.ceilingSpot.outerCutOffDegrees = 30.0f;
+
+        setupFlashlight(lights.spotLight, { 0.75f, 0.70f, 0.60f }, 15.0f, 21.0f);
     }
 }
 
