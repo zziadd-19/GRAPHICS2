@@ -12,6 +12,21 @@
 // LightManager can push them with one setVec3 per field, exactly as
 // reference/lab5/6_multiple_lights.cpp does.
 
+// How a point light changes on its own over time. The brief asks for light
+// colour or intensity to change "by key or automatically"; this is the
+// automatic half (the key half is in LightManager::update).
+//
+// Every type is a sin() of the running time, the trick the lab 5 "materials"
+// chapter uses to change the light colour (sin(glfwGetTime() * k) with a
+// different k per channel).
+enum class LightAnimation {
+    None,
+    Flicker,     // fire or a failing bulb: brightness jitters quickly
+    Pulse,       // slow breathing brightness
+    Swing,       // a bulb hanging on a cord: the position swings on an arc
+    ColorCycle   // the colour drifts, one sin() per channel as in the lab
+};
+
 struct DirLight {
     glm::vec3 direction{ -0.2f, -1.0f, -0.3f };
     glm::vec3 ambient{ 0.05f, 0.05f, 0.05f };
@@ -29,6 +44,12 @@ struct PointLight {
     float constant  = 1.0f;
     float linear    = 0.09f;
     float quadratic = 0.032f;
+
+    // Automatic animation. The values above stay as they were set up;
+    // LightManager works out this frame's brightness, colour and position
+    // offset from them, so a light never drifts away from its setup.
+    LightAnimation animation      = LightAnimation::None;
+    float          animationSpeed = 1.0f;   // 1 = the default pace of that type
 };
 
 struct SpotLight {
