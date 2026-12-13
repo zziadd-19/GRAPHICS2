@@ -29,9 +29,9 @@ public:
     std::vector<Mesh>    meshes;
     std::string directory;
 
-    Model(const std::string& path)
+    Model(const std::string& path, unsigned int extraFlags = 0)
     {
-        loadModel(path);
+        loadModel(path, extraFlags);
     }
 
     void Draw(Shader& shader)
@@ -41,7 +41,7 @@ public:
     }
 
 private:
-    void loadModel(const std::string& path)
+    void loadModel(const std::string& path, unsigned int extraFlags)
     {
         Assimp::Importer importer;
         // Triangulate: convert any quads/n-gons to triangles, since that's all
@@ -49,7 +49,7 @@ private:
         // top-left, OpenGL expects (0,0) at the bottom-left. GenNormals: makes
         // up normals for models that don't ship any, so lighting doesn't crash.
         const aiScene* scene = importer.ReadFile(path,
-            aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenNormals);
+            aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenNormals | extraFlags);
 
         if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
         {

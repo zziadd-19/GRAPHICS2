@@ -13,7 +13,10 @@ enum class AnimationType {
     Translate,    // slides, e.g. a drawer opening
     Rotate,       // swings, e.g. a door
     Scale,        // grows or shrinks
-    ColorChange   // changes colour, e.g. a lamp turning on
+    ColorChange,  // changes colour, e.g. a lamp turning on
+    Flicker,      // a light stutters; the scene draws it from isActive / elapsed
+    Screen,       // a screen shows a picture; drawn by the scene the same way
+    Rock          // tips back and forth, dying down, e.g. a rocking chair
 };
 
 // One interactive object, declared by the scene as plain data. A scene never

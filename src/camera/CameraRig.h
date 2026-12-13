@@ -88,7 +88,7 @@ private:
     glm::vec3 overrideLookAt{ 0.0f };
 
     float     eyeHeight = 1.7f;
-    float     thirdPersonDistance = 12.0f;
+    float     thirdPersonDistance = 5.0f;
     float     shoulderOffset = 0.6f;     // third person sits a little to the right
     float     thirdPersonElevation = 20.0f;  // degrees the camera sits above the player's head level
     float     lookAheadDistance = 8.0f;      // third person looks at a point this far ahead of the player
